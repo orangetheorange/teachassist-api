@@ -1,0 +1,14 @@
+{
+  "name": "teachassist-api",
+  "version": "1.0.0",
+  "description": "Vercel serverless endpoint that logs in to YRDSB TeachAssist (ta.yrdsb.ca) and returns your marks as JSON",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test test/"
+  },
+  "dependencies": {
+    "cheerio": "^1.0.0"
+  }
+}
