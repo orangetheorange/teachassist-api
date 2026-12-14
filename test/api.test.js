@@ -135,3 +135,15 @@ test("handler rejects GET and missing credentials", async () => {
   assert.equal(res.statusCode, 400);
   assert.equal(res.headers["Cache-Control"], "no-store");
 });
+
+test("network errors include the underlying cause", async () => {
+  const fetchImpl = async () => {
+    const err = new TypeError("fetch failed");
+    err.cause = Object.assign(new Error("socket hang up"), { code: "ECONNRESET" });
+    throw err;
+  };
+  const data = await new TeachAssist({ fetchImpl }).fetchAll("u", "p");
+  assert.equal(data.errors[0].code, "NETWORK_ERROR");
+  assert.match(data.errors[0].message, /fetch failed \(ECONNRESET: socket hang up\)/);
+  assert.equal(data.status, 504);
+});
